@@ -1,0 +1,13 @@
+{
+  "name": "miku-review-skills",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Agent Skill for evidence-based reviews of artifacts, designs, and requirements.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:bundle:zip": "node scripts/build-skill-bundle-zip.mjs"
+  }
+}

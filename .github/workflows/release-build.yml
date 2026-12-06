@@ -1,0 +1,52 @@
+name: Build and upload miku-review Skill ZIP
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing Release tag to receive the Skill ZIP
+        required: true
+        type: string
+
+concurrency:
+  group: miku-review-release-${{ github.event.release.tag_name || inputs.tag_name }}
+
+jobs:
+  build-and-upload:
+    if: startsWith(github.event.release.tag_name || inputs.tag_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag_name }}
+
+    steps:
+      - name: Check out the Release tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Build and verify the ZIP
+        id: archive
+        shell: bash
+        run: |
+          zip_path="$(npm run --silent build:bundle:zip -- --release-tag "$RELEASE_TAG")"
+          test -s "$zip_path"
+          printf 'path=%s\n' "$zip_path" >> "$GITHUB_OUTPUT"
+
+      - name: Attach the ZIP to the existing Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_PATH: ${{ steps.archive.outputs.path }}
+        run: gh release upload "$RELEASE_TAG" "$ZIP_PATH" --repo "$GITHUB_REPOSITORY"
