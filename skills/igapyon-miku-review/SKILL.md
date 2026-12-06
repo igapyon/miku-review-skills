@@ -1,6 +1,6 @@
 ---
 name: igapyon-miku-review
-description: Review code changes and related specifications, tests, prompts, and process definitions. Use for evidence-based reviews that check an artifact against its stated criteria and, when findings call a premise into question, evaluate the design or requirements against the user's goals.
+description: Review articles, notices, guides, code changes, specifications, tests, prompts, process definitions, and Agent Skills. Use for evidence-based reviews that check an artifact against its stated criteria and, when findings call a premise into question, evaluate the design or requirements against the user's goals.
 ---
 
 # miku-review
@@ -10,6 +10,12 @@ description: Review code changes and related specifications, tests, prompts, and
 ## 対象と前提
 
 依頼された成果物、対象の版や差分、利用者が指定した観点から始める。関連する要求、設計、仕様、テストから、判定基準と上位ゴールを確認する。明示された前提、資料から推定した前提、判断に必要だが未確認の前提を区別する。対象が特定できない場合や、不明な前提で判断が変わる場合は、進められる確認を示したうえで必要な点を尋ねる。
+
+文章の伝わり方や改稿の方向を検討する場合は、[文章レビュー](references/writing-review.md) に沿って、読者の到達点と本文が果たす働きを確認する。
+
+プロンプトの実行に必要な条件を検討する場合は、[プロンプトレビュー](references/prompt-review.md) に沿って、入力、出力、失敗時の扱いをプロンプトと周辺の仕組みから確認する。
+
+Agent Skill の構成や動作の指示を検討する場合は、[Agent Skill レビュー](references/agent-skill-review.md) を参照し、起動条件、必須資料の使い方、操作の権限と範囲を確認する。
 
 ## 適合性を検証する
 
@@ -21,7 +27,7 @@ description: Review code changes and related specifications, tests, prompts, and
 
 | 立ち戻る先 | 判断の目安 |
 | --- | --- |
-| 実装 | 現行設計のもとで、要求を保って問題を解消できる。 |
+| 具体化（実装・記述） | 現行設計と要求を保ち、コードや文言を直せば問題を解消できる。 |
 | 設計 | 問題や修正の副作用が、方式や機能の構成に由来する。 |
 | 要求 | どの設計が妥当かは、何を必須とし、どの水準まで満たすかで変わる。 |
 
@@ -32,5 +38,7 @@ description: Review code changes and related specifications, tests, prompts, and
 ## 結果を返す
 
 重要な指摘から示す。該当箇所、根拠、影響、必要に応じて修正方針や代替案を添える。レビュー範囲を見直した場合は、その発見からどの前提に立ち戻ったかを短く説明する。比較結果は観察済みの事実と予測が分かるようにし、判断を変え得る未確認事項を示す。
+
+明示された基準への不適合や、根拠から具体的な支障を説明できる箇所を指摘する。根拠が足りず判断できない点は未確認とし、現状でも目的を満たす場合の別案は任意の提案として示す。
 
 レビューの成果は判断材料と提案。対象を編集する作業は、利用者からその依頼がある場合に進める。

@@ -21,7 +21,13 @@ if (args.length > 0 && args[1] !== `v${version}`) {
 const skill = "skills/igapyon-miku-review";
 const skillRoot = path.join(root, skill);
 const documents = ["README.md", "LICENSE", "TODO.md", "package.json", "docs/miku-soft-reference.md"];
-const requiredSkillFiles = ["SKILL.md", "references/review-decisions.md"];
+const requiredSkillFiles = [
+  "SKILL.md",
+  "references/review-decisions.md",
+  "references/writing-review.md",
+  "references/prompt-review.md",
+  "references/agent-skill-review.md",
+];
 const excludedNames = new Set([".DS_Store", ".git", ".codex", "node_modules"]);
 const skillScratch = new Set(["tmp", "output", "state"]);
 
