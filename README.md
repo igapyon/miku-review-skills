@@ -1,6 +1,6 @@
 # miku-review-skills
 
-**miku-review** は、成果物を前提に照らして検証し、見つかった問題に応じて設計や要求の前提も見直す Agent Skill です。コード差分と関連する仕様書、テスト、プロンプトなどを確認し、根拠のある指摘と、利用者が判断するための材料を返します。
+**miku-review** は、成果物を前提に照らして検証し、見つかった問題に応じて設計や要求の前提も見直す Agent Skill です。記事や案内文、コード差分と関連する仕様書、テスト、プロンプト、Agent Skill などを確認し、根拠のある指摘と、利用者が判断するための材料を返します。
 
 ## 導入
 
@@ -18,8 +18,17 @@ rsync -a skills/igapyon-miku-review/ "$target/"
 
 > $igapyon-miku-review この差分をレビューして。失敗時に安全に処理を再開できるかを見てほしい。関連する仕様は docs/recovery.md にあります。
 
+> $igapyon-miku-review この案内文をレビューして。初めて読む人が、自分に手続きが必要か判断できるか見てほしい。
+
+> $igapyon-miku-review このプロンプトをレビューして。後続の処理が JSON を取り込むので、形式と必要な項目がどこで保証されるか見てほしい。
+
+> $igapyon-miku-review この Agent Skill をレビューして。意図した依頼で起動し、必要な参照資料を使える構成か確認してほしい。
+
 対象と、分かる範囲で確認基準や上位ゴールを伝えます。たとえば復旧処理の差分なら、実装が仕様を満たすかを確認し、復旧方式に問題があれば、同じ失敗場面に対する代替案を比較します。無人復旧が必須かどうかで選択が変わる場合は、その判断が必要な理由を報告します。
 
+- 文章の確認手順は [文章レビュー](skills/igapyon-miku-review/references/writing-review.md) にあります。
+- プロンプトと実行環境の確認手順は [プロンプトレビュー](skills/igapyon-miku-review/references/prompt-review.md) にあります。
+- Skill の構成を確認する手順は [Agent Skill レビュー](skills/igapyon-miku-review/references/agent-skill-review.md) にあります。
 - レビューの入口は [SKILL.md](skills/igapyon-miku-review/SKILL.md) です。
 - 理論と利用例は [設計と要求の見直し](skills/igapyon-miku-review/references/review-decisions.md) にあります。
 
