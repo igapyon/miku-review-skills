@@ -4,7 +4,7 @@
 
 ## 導入
 
-リポジトリのルートから Skill を Codex に配置します。
+[GitHub Releases](https://github.com/igapyon/miku-review-skills/releases) の配布 ZIP を展開したフォルダ、またはソースリポジトリのルートから Skill を Codex に配置します。
 
 ```sh
 target="${CODEX_HOME:-$HOME/.codex}/skills/igapyon-miku-review"
@@ -26,5 +26,17 @@ rsync -a skills/igapyon-miku-review/ "$target/"
 ## リポジトリ運用
 
 Skill の正本は `skills/igapyon-miku-review/` に置きます。照合資料や下書きには `workplace/` を使い、`.gitkeep` だけを Git で管理します。ローカルの `.codex/skills/`、`.vscode/mcp.json`、`.DS_Store` も Git 管理から外します。
+
+## 版数と配布
+
+[`package.json`](package.json) の `version` を版数の正本にします。版数は SemVer の `MAJOR.MINOR.PATCH`、対応するタグは `v<version>` です。
+
+ソースをチェックアウトした環境で、Node.js 22 以降と `zip`・`unzip` を使って次のコマンドを実行します。
+
+```sh
+npm run build:bundle:zip
+```
+
+`bundle/igapyon-miku-review-skills-<version>.zip` が生成されます。公開された GitHub Release に対しては、Actions が対象タグのソースを取得し、タグと版数を照合して ZIP を生成・検査し、Release に添付します。既存の Release に添付を再試行する場合は、Actions の **Build and upload miku-review Skill ZIP** で Release のタグを指定します。
 
 共通の開発規約は [miku-soft 開発資料](docs/miku-soft-reference.md)、初稿からの残作業は [TODO](TODO.md) を参照してください。ライセンスは [Apache License 2.0](LICENSE) です。
